@@ -224,3 +224,22 @@ The DSH host plugin is BSD-3-Clause (see [LICENSE](LICENSE)). The bundled Blende
 MIT-licensed code derived from [ahujasid/blender-mcp](https://github.com/ahujasid/blender-mcp), whose
 copyright and MIT notice are preserved in [blender/addon/NOTICE](blender/addon/NOTICE). The bundled modeling skill is MIT; see
 skills/blender-modeling/LICENSE and NOTICE.md. Blender is a trademark of the Blender Foundation.
+
+
+## Database Backends
+
+dsh-blender-plugin supports multiple databases out of the box:
+
+| Database | Tier | Use Case |
+|----------|------|----------|
+| **PostgreSQL 16** | Production | Default, full feature set |
+| **MySQL 8** | Production | Good if already standardized |
+| **SQLite** | Development | Zero-config, single file |
+| **H2** | Testing | In-memory, fast for CI |
+
+### Recommendation
+- **Dev**: SQLite (no setup)
+- **Staging/Prod**: PostgreSQL (JSONB, partial indexes, CTEs)
+- **Tests**: H2 (fast, resets cleanly)
+
+Switching backend is one line in `application.yaml` — no code changes.
